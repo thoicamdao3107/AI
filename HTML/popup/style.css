@@ -1,0 +1,130 @@
+/* Reset basic styling */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* General styles for the body */
+body {
+  font-family: 'Arial', sans-serif;
+}
+
+/* Button to open chatbot */
+.chatbot-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #4CAF50;
+  color: white;
+  padding: 15px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease;
+}
+
+.chatbot-btn:hover {
+  transform: scale(1.1);
+}
+
+/* Chatbot Popup Container */
+.chatbot-popup {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 360px;
+  height: 450px;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes fadeIn {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+/* Header of the chatbot */
+.chatbot-header {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 18px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Chatbot messages container */
+.chatbot-body {
+  padding: 10px;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.messages {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.messages div {
+  padding: 8px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  background-color: #f1f1f1;
+}
+
+.messages div.user-msg {
+  background-color: #4CAF50;
+  color: white;
+  text-align: right;
+  border-radius: 15px 15px 0 15px;
+}
+
+.messages div.chatbot-msg {
+  background-color: #eeeeee;
+  text-align: left;
+  border-radius: 15px 15px 15px 0;
+}
+
+/* Input and button styles */
+.user-input {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  outline: none;
+  font-size: 14px;
+}
+
+.send-btn {
+  padding: 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  width: 100%;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.send-btn:hover {
+  background-color: #45a049;
+}

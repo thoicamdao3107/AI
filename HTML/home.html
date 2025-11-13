@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduSmart AI - Nền tảng Giáo dục Thông minh</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .cta-button {
+            background: white;
+            color: #667eea;
+            padding: 0.7rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        /* Hero Section */
+        .hero {
+            margin-top: 70px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="2" fill="rgba(255,255,255,0.1)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 1rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Auth Container */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+
+        .auth-box {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            max-width: 450px;
+            width: 100%;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        .auth-box h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 2rem;
+            font-size: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            color: #7f8c8d;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            margin-top: 70px;
+            min-height: calc(100vh - 70px);
+            background: #f5f7fa;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .dashboard-header h1 {
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .dashboard-header p {
+            color: #7f8c8d;
+        }
+
+        .dashboard-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .sidebar-menu li:hover {
+            background: #f0f0f0;
+        }
+
+        .sidebar-menu li.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .main-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 1.5rem;
+            border: 2px dashed #e0e0e0;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: #667eea;
+        }
+
+        .upload-area {
+            text-align: center;
+            padding: 3rem;
+            cursor: pointer;
+        }
+
+        .upload-area input[type="file"] {
+            display: none;
+        }
+
+        .upload-icon {
+            font-size: 3rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .btn-action {
+            padding: 0.8rem 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-action:hover {
+            transform: translateY(-2px);
+        }
+
+        .ai-chat {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            max-height: 500px;
+            overflow-y: auto;
+            margin-bottom: 1rem;
+        }
+
+        .message {
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 8px;
+        }
+
+        .message.ai {
+            background: white;
+            border-left: 4px solid #667eea;
+        }
+
+        .message.user {
+            background: #667eea;
+            color: white;
+            margin-left: 20%;
+        }
+
+        .chat-input {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .chat-input input {
+            flex: 1;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .student-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .student-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .student-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .student-card h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .student-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .analysis-result {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+
+        .analysis-result h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 0.5rem 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.5s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        .logout-btn {
+            margin-top: 2rem;
+            padding: 0.8rem;
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div id="landingPage" class="page active">
+        <header>
+            <nav>
+                <div class="logo" onclick="showLanding()">
+                    🎓 EduSmart AI
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#features">Tính năng</a></li>
+                    <li><a href="#how-it-works">Cách hoạt động</a></li>
+                    <li><a href="#benefits">Lợi ích</a></li>
+                </ul>
+                <button class="cta-button" onclick="showAuth()">Bắt đầu ngay</button>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Nền tảng Giáo dục Thông minh với AI</h1>
+                <p>Phân tích năng lực học sinh tự động, tạo bài kiểm tra phù hợp và đưa ra hướng dẫn chi tiết - giúp giáo viên hỗ trợ học sinh hiệu quả hơn</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="showAuth()">Dùng thử miễn phí</button>
+                    <button class="btn-secondary">Xem demo</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Auth Page -->
+    <div id="authPage" class="page">
+        <div class="auth-container">
+            <div class="auth-box">
+                <h2>🎓 Đăng nhập EduSmart AI</h2>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" placeholder="Nhập email của bạn" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Mật khẩu</label>
+                        <input type="password" id="password" placeholder="Nhập mật khẩu" required>
+                    </div>
+                    <div class="error-message" id="errorMessage">
+                        Email hoặc mật khẩu không đúng!
+                    </div>
+                    <button type="submit" class="btn-submit">Đăng nhập</button>
+                </form>
+                <div class="auth-footer">
+                    <p>Chưa có tài khoản? <a href="#" style="color: #667eea; font-weight: bold;">Đăng ký ngay</a></p>
+                    <p style="margin-top: 1rem;"><a href="#" onclick="showLanding()" style="color: #667eea;">← Quay lại trang chủ</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div id="dashboardPage" class="page">
+        <header>
+            <nav>
+                <div class="logo">
+                    🎓 EduSmart AI
+                </div>
+                <ul class="nav-links">
+                    <li style="color: white;">Xin chào, Viet Trinh!</li>
+                </ul>
+                <button class="cta-button" onclick="logout()">Đăng xuất</button>
+            </nav>
+        </header>
+
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h1>Bảng điều khiển</h1>
+                <p>Quản lý học sinh và phân tích năng lực với AI</p>
+            </div>
+
+            <div class="dashboard-content">
+                <div class="dashboard-grid">
+                    <div class="sidebar">
+                        <ul class="sidebar-menu">
+                            <li class="active" onclick="showSection('overview')">
+                                <span>📊</span>
+                                <span>Tổng quan</span>
+                            </li>
+                            <li onclick="showSection('ai-agent')">
+                                <span>🤖</span>
+                                <span>AI Agent</span>
+                            </li>
+                            <li onclick="showSection('upload-performance')">
+                                <span>📤</span>
+                                <span>Upload Dữ liệu</span>
+                            </li>
+                            <li onclick="showSection('create-test')">
+                                <span>📝</span>
+                                <span>Tạo Bài Kiểm Tra</span>
+                            </li>
+                            <li onclick="showSection('upload-results')">
+                                <span>📊</span>
+                                <span>Upload Kết Quả</span>
+                            </li>
+                            <li onclick="showSection('analysis')">
+                                <span>💡</span>
+                                <span>Phân Tích & Hướng Dẫn</span>
+                            </li>
+                            <li onclick="showSection('curriculum')">
+                                <span>📚</span>
+                                <span>Quản Lý Giáo Trình</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="main-content">
+                        <!-- Overview Section -->
+                        <div id="overview" class="section active">
+                            <h2>Tổng quan lớp học</h2>
+                            <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem;">
+                                <p><strong>Lớp:</strong> 10A1 | <strong>Môn:</strong> Toán học | <strong>Số học sinh:</strong> 4</p>
+                            </div>
+
+                            <div class="student-list">
+                                <div class="student-card" onclick="showStudentDetail('student1')">
+                                    <h3>Nguyễn Văn A</h3>
+                                    <p>Toán: 8.5/10</p>
+                                    <p>Tiến độ: 75%</p>
+                                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">👆 Click để xem chi tiết</p>
+                                </div>
+                                <div class="student-card" onclick="showStudentDetail('student2')">
+                                    <h3>Trần Thị B</h3>
+                                    <p>Toán: 7.0/10</p>
+                                    <p>Tiến độ: 60%</p>
+                                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">👆 Click để xem chi tiết</p>
+                                </div>
+                                <div class="student-card" onclick="showStudentDetail('student3')">
+                                    <h3>Lê Văn C</h3>
+                                    <p>Toán: 9.0/10</p>
+                                    <p>Tiến độ: 85%</p>
+                                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">👆 Click để xem chi tiết</p>
+                                </div>
+                                <div class="student-card" onclick="showStudentDetail('student4')">
+                                    <h3>Phạm Thị D</h3>
+                                    <p>Toán: 6.5/10</p>
+                                    <p>Tiến độ: 50%</p>
+                                    <p style="font-size: 0.85rem; margin-top: 0.5rem;">👆 Click để xem chi tiết</p>
+                                </div>
+                            </div>
+
+                            <!-- Student Detail View -->
+                            <div id="studentDetailView" style="display: none; margin-top: 2rem; animation: fadeInUp 0.5s ease;">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                                    <h3 id="studentName" style="color: #667eea;">Phân tích chi tiết học sinh</h3>
+                                    <button onclick="closeStudentDetail()" style="padding: 0.5rem 1rem; background: #e0e0e0; border: none; border-radius: 5px; cursor: pointer;">✕ Đóng</button>
+                                </div>
+
+                                <div class="analysis-result">
+                                    <div id="studentDetailContent"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Agent Section -->
+                        <div id="ai-agent" class="section">
+                            <h2>🤖 AI Agent Hỗ Trợ</h2>
+                            <p>Trò chuyện với AI để nhận tư vấn về giảng dạy và phân tích học sinh</p>
+                            <div class="ai-chat" id="chatBox">
+                                <div class="message ai">
+                                    <strong>AI Assistant:</strong>
+                                    <p>Xin chào! Tôi là trợ lý AI của EduSmart. Tôi có thể giúp bạn phân tích năng lực học sinh, tạo bài kiểm tra phù hợp và đưa ra hướng dẫn chi tiết. Bạn cần hỗ trợ gì hôm nay?</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chatInput" placeholder="Nhập câu hỏi của bạn...">
+                                <button class="btn-action" onclick="sendMessage()">Gửi</button>
+                            </div>
+                        </div>
+
+                        <!-- Upload Performance Section -->
+                        <div id="upload-performance" class="section">
+                            <h2>📤 Upload Dữ Liệu Học Sinh</h2>
+                            <div class="card">
+                                <div class="upload-area" onclick="document.getElementById('performanceFile').click()">
+                                    <div class="upload-icon">📁</div>
+                                    <h3>Kéo thả file hoặc click để upload</h3>
+                                    <p>Hỗ trợ: Excel (.xlsx), CSV (.csv)</p>
+                                    <input type="file" id="performanceFile" accept=".xlsx,.csv" onchange="handlePerformanceUpload(event)">
+                                </div>
+                            </div>
+                            <div id="performanceResult"></div>
+                        </div>
+
+                        <!-- Create Test Section -->
+                        <div id="create-test" class="section">
+                            <h2>📝 Tạo Bài Kiểm Tra Cá Nhân Hóa</h2>
+                            <p>AI sẽ tạo bài kiểm tra phù hợp với năng lực của từng học sinh</p>
+                            <div class="card">
+                                <h3>Chọn học sinh</h3>
+                                <select id="studentSelect" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 2px solid #e0e0e0; margin: 1rem 0;">
+                                    <option value="">-- Chọn học sinh --</option>
+                                    <option value="student1">Nguyễn Văn A (Toán: 8.5/10)</option>
+                                    <option value="student2">Trần Thị B (Toán: 7.0/10)</option>
+                                    <option value="student3">Lê Văn C (Toán: 9.0/10)</option>
+                                    <option value="student4">Phạm Thị D (Toán: 6.5/10)</option>
+                                </select>
+                                <button class="btn-action" onclick="generateTest()">Tạo Bài Kiểm Tra với AI</button>
+                            </div>
+                            <div id="testResult"></div>
+                        </div>
+
+                        <!-- Upload Results Section -->
+                        <div id="upload-results" class="section">
+                            <h2>📊 Upload Kết Quả Bài Kiểm Tra</h2>
+                            <div class="card">
+                                <div class="upload-area" onclick="document.getElementById('resultsFile').click()">
+                                    <div class="upload-icon">📊</div>
+                                    <h3>Upload file kết quả bài kiểm tra</h3>
+                                    <p>AI sẽ phân tích và đưa ra hướng dẫn chi tiết</p>
+                                    <input type="file" id="resultsFile" accept=".xlsx,.csv" onchange="handleResultsUpload(event)">
+                                </div>
+                            </div>
+                            <div id="uploadResultsMessage"></div>
+                        </div>
+
+                        <!-- Analysis Section -->
+                        <div id="analysis" class="section">
+                            <h2>💡 Phân Tích & Hướng Dẫn từ AI</h2>
+                            <p>Xem phân tích chi tiết và nhận hướng dẫn để hỗ trợ học sinh hiệu quả</p>
+                            <div class="analysis-result">
+                                <h3>Phân tích tổng quan</h3>
+                                <p><strong>Học sinh:</strong> Nguyễn Văn A</p>
+                                <p><strong>Năng lực hiện tại:</strong> Khá (8.5/10)</p>
+                                
+                                <h4 style="margin-top: 1.5rem; color: #667eea;">Điểm mạnh:</h4>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    <li>Giải phương trình bậc hai tốt (90%)</li>
+                                    <li>Hình học không gian vững (85%)</li>
+                                    <li>Tư duy logic tốt</li>
+                                </ul>
+
+                                <h4 style="margin-top: 1.5rem; color: #e74c3c;">Điểm cần cải thiện:</h4>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    <li>Bài toán lượng giác (60%)</li>
+                                    <li>Đạo hàm phức tạp (65%)</li>
+                                </ul>
+
+                                <h4 style="margin-top: 1.5rem; color: #667eea;">Đề xuất từ AI:</h4>
+                                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                                    <p>1. Tăng cường luyện tập lượng giác cơ bản với các bài tập từ dễ đến khó</p>
+                                    <p>2. Giải thích lại khái niệm đạo hàm với ví dụ thực tế</p>
+                                    <p>3. Sử dụng phương pháp trực quan hóa để học sinh dễ hình dung</p>
+                                    <p>4. Tạo bài kiểm tra rèn luyện với độ khó vừa phải (70-75%)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Curriculum Management Section -->
+                        <div id="curriculum" class="section">
+                            <h2>📚 Quản Lý Giáo Trình</h2>
+                            <p>Upload và quản lý tài liệu giảng dạy, giáo trình cho lớp học</p>
+
+                            <!-- Upload Area -->
+                            <div class="card">
+                                <div class="upload-area" onclick="document.getElementById('curriculumFile').click()">
+                                    <div class="upload-icon">📚</div>
+                                    <h3>Upload giáo trình mới</h3>
+                                    <p>Hỗ trợ: PDF, Word (.docx), PowerPoint (.pptx)</p>
+                                    <input type="file" id="curriculumFile" accept=".pdf,.docx,.pptx" onchange="handleCurriculumUpload(event)">
+                                </div>
+                            </div>
+
+                            <!-- Curriculum List -->
+                            <div style="margin-top: 2rem;">
+                                <h3 style="margin-bottom: 1rem; color: #2c3e50;">Giáo trình đã upload</h3>
+                                <div id="curriculumList">
+                                    <div style="background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <div style="font-size: 2rem;">📄</div>
+                                            <div>
+                                                <h4>Chương 1: Phương trình bậc hai</h4>
+                                                <p style="color: #7f8c8d; font-size: 0.9rem;">Toán học lớp 10 • 2.5 MB • Uploaded: 15/10/2024</p>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; gap: 0.5rem;">
+                                            <button onclick="viewCurriculum('pt-bac-2')" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">👁️ Xem</button>
+                                            <button onclick="deleteCurriculum('pt-bac-2')" style="padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">🗑️</button>
+                                        </div>
+                                    </div>
+
+                                    <div style="background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <div style="font-size: 2rem;">📊</div>
+                                            <div>
+                                                <h4>Chương 2: Hình học không gian</h4>
+                                                <p style="color: #7f8c8d; font-size: 0.9rem;">Toán học lớp 10 • 3.8 MB • Uploaded: 12/10/2024</p>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; gap: 0.5rem;">
+                                            <button onclick="viewCurriculum('hinh-hoc')" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">👁️ Xem</button>
+                                            <button onclick="deleteCurriculum('hinh-hoc')" style="padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">🗑️</button>
+                                        </div>
+                                    </div>
+
+                                    <div style="background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                                        <div style="display: flex; align-items: center; gap: 1rem;">
+                                            <div style="font-size: 2rem;">📐</div>
+                                            <div>
+                                                <h4>Chương 3: Lượng giác cơ bản</h4>
+                                                <p style="color: #7f8c8d; font-size: 0.9rem;">Toán học lớp 10 • 1.9 MB • Uploaded: 08/10/2024</p>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; gap: 0.5rem;">
+                                            <button onclick="viewCurriculum('luong-giac')" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">👁️ Xem</button>
+                                            <button onclick="deleteCurriculum('luong-giac')" style="padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">🗑️</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="curriculumUploadResult"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showLanding() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('landingPage').classList.add('active');
+        }
+
+        function showAuth() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('authPage').classList.add('active');
+        }
+
+        function showDashboard() {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('dashboardPage').classList.add('active');
+        }
+
+        // Login
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (email === 'thoicamdao@gmail.com' && password === 'giaiphapAI123@') {
+                errorMsg.classList.remove('show');
+                showDashboard();
+            } else {
+                errorMsg.classList.add('show');
+            }
+        }
+
+        function logout() {
+            showLanding();
+            document.getElementById('loginForm').reset();
+        }
+
+        // Dashboard sections
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(sectionId).classList.add('active');
+
+            document.querySelectorAll('.sidebar-menu li').forEach(li => li.classList.remove('active'));
+            event.currentTarget.classList.add('active');
+        }
+
+        // AI Chat
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            const chatBox = document.getElementById('chatBox');
+            
+            // User message
+            const userMsg = document.createElement('div');
+            userMsg.className = 'message user';
+            userMsg.innerHTML = `<strong>Bạn:</strong><p>${message}</p>`;
+            chatBox.appendChild(userMsg);
+
+            input.value = '';
+
+            // AI response (simulated)
+            setTimeout(() => {
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'message ai';
+                
+                let response = '';
+                if (message.toLowerCase().includes('phân tích') || message.toLowerCase().includes('học sinh')) {
+                    response = 'Tôi đã phân tích dữ liệu của học sinh. Dựa trên kết quả, tôi thấy một số học sinh cần tăng cường luyện tập ở các chủ đề cụ thể. Bạn có muốn xem phân tích chi tiết không?';
+                } else if (message.toLowerCase().includes('bài kiểm tra') || message.toLowerCase().includes('đề thi')) {
+                    response = 'Để tạo bài kiểm tra phù hợp, tôi cần biết năng lực hiện tại của học sinh. Bạn đã upload dữ liệu student performance chưa? Nếu rồi, tôi sẽ tạo bài kiểm tra với độ khó phù hợp.';
+                } else if (message.toLowerCase().includes('hướng dẫn') || message.toLowerCase().includes('giúp')) {
+                    response = 'Tôi có thể giúp bạn: 1) Phân tích năng lực học sinh, 2) Tạo bài kiểm tra cá nhân hóa, 3) Đưa ra hướng dẫn giảng dạy dựa trên kết quả kiểm tra. Bạn cần hỗ trợ gì cụ thể?';
+                } else {
+                    response = 'Cảm ơn câu hỏi của bạn! Tôi có thể giúp bạn phân tích học sinh, tạo bài kiểm tra và đưa ra hướng dẫn chi tiết. Bạn muốn tìm hiểu về tính năng nào?';
+                }
+                
+                aiMsg.innerHTML = `<strong>AI Assistant:</strong><p>${response}</p>`;
+                chatBox.appendChild(aiMsg);
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }, 1000);
+
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        // Handle Enter key in chat
+        document.addEventListener('DOMContentLoaded', function() {
+            const chatInput = document.getElementById('chatInput');
+            if (chatInput) {
+                chatInput.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        sendMessage();
+                    }
+                });
+            }
+        });
+
+        // Upload Performance
+        function handlePerformanceUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const resultDiv = document.getElementById('performanceResult');
+                resultDiv.innerHTML = `
+                    <div class="analysis-result" style="animation: fadeInUp 0.5s ease;">
+                        <h3>✅ Upload thành công!</h3>
+                        <p><strong>File:</strong> ${file.name}</p>
+                        <p><strong>Trạng thái:</strong> Đang phân tích dữ liệu...</p>
+                        <div style="margin-top: 1rem;">
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%;" id="progressBar"></div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Simulate analysis progress
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 10;
+                    document.getElementById('progressBar').style.width = progress + '%';
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            resultDiv.innerHTML = `
+                                <div class="analysis-result">
+                                    <h3>✅ Phân tích hoàn tất!</h3>
+                                    <p><strong>Số học sinh:</strong> 4</p>
+                                    <p><strong>Môn học:</strong> Toán học</p>
+                                    
+                                    <h4 style="margin-top: 1.5rem; color: #667eea;">Phân loại năng lực:</h4>
+                                    <div style="margin-top: 1rem;">
+                                        <p>🟢 Giỏi (8.5-10): 1 học sinh (25%)</p>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 25%;"></div></div>
+                                        
+                                        <p style="margin-top: 1rem;">🟡 Khá (7.0-8.4): 2 học sinh (50%)</p>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 50%; background: #f39c12;"></div></div>
+                                        
+                                        <p style="margin-top: 1rem;">🔴 Trung bình (5.0-6.9): 1 học sinh (25%)</p>
+                                        <div class="progress-bar"><div class="progress-fill" style="width: 25%; background: #e74c3c;"></div></div>
+                                    </div>
+
+                                    <div style="background: #e8f5e9; padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #4caf50;">
+                                        <h4 style="color: #2e7d32;">💡 Đề xuất từ AI:</h4>
+                                        <p>Dữ liệu đã được phân tích và lưu vào hệ thống. Bạn có thể bắt đầu tạo bài kiểm tra cá nhân hóa cho từng học sinh ở mục "Tạo Bài Kiểm Tra".</p>
+                                    </div>
+                                </div>
+                            `;
+                        }, 500);
+                    }
+                }, 200);
+            }
+        }
+
+        // Generate Test
+        function generateTest() {
+            const studentSelect = document.getElementById('studentSelect');
+            const selectedStudent = studentSelect.value;
+            const testResult = document.getElementById('testResult');
+
+            if (!selectedStudent) {
+                alert('Vui lòng chọn học sinh!');
+                return;
+            }
+
+            const studentName = studentSelect.options[studentSelect.selectedIndex].text;
+
+            testResult.innerHTML = `
+                <div class="analysis-result" style="animation: fadeInUp 0.5s ease; margin-top: 1.5rem;">
+                    <h3>⏳ AI đang tạo bài kiểm tra...</h3>
+                    <p>Phân tích năng lực và tạo câu hỏi phù hợp...</p>
+                    <div class="progress-bar" style="margin-top: 1rem;">
+                        <div class="progress-fill" style="width: 0%;" id="testProgress"></div>
+                    </div>
+                </div>
+            `;
+
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 15;
+                document.getElementById('testProgress').style.width = progress + '%';
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    setTimeout(() => {
+                        testResult.innerHTML = `
+                            <div class="analysis-result">
+                                <h3>✅ Bài Kiểm Tra Đã Được Tạo!</h3>
+                                <p><strong>Học sinh:</strong> ${studentName}</p>
+                                <p><strong>Độ khó:</strong> Phù hợp với năng lực hiện tại</p>
+                                <p><strong>Số câu:</strong> 15 câu</p>
+                                <p><strong>Thời gian:</strong> 45 phút</p>
+
+                                <h4 style="margin-top: 1.5rem; color: #667eea;">Cấu trúc đề thi:</h4>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    <li>5 câu ôn tập kiến thức đã học (Dễ)</li>
+                                    <li>7 câu vận dụng kiến thức (Trung bình)</li>
+                                    <li>3 câu nâng cao tư duy (Khó)</li>
+                                </ul>
+
+                                <h4 style="margin-top: 1.5rem; color: #667eea;">Chủ đề trọng tâm:</h4>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    <li>Phương trình bậc hai (40%)</li>
+                                    <li>Hình học không gian (30%)</li>
+                                    <li>Lượng giác cơ bản (20%)</li>
+                                    <li>Đạo hàm (10%)</li>
+                                </ul>
+
+                                <div style="background: #e3f2fd; padding: 1rem; border-radius: 8px; margin-top: 1.5rem;">
+                                    <h4 style="color: #1565c0;">📋 Hướng dẫn sử dụng:</h4>
+                                    <p>1. In đề thi và phát cho học sinh</p>
+                                    <p>2. Cho học sinh làm bài trong 45 phút</p>
+                                    <p>3. Upload kết quả lên hệ thống để nhận phân tích chi tiết</p>
+                                </div>
+
+                                <button class="btn-action" onclick="downloadTest()">📥 Tải xuống đề thi (PDF)</button>
+                            </div>
+                        `;
+                    }, 500);
+                }
+            }, 150);
+        }
+
+        function downloadTest() {
+            alert('Tính năng tải xuống đề thi đang được phát triển. Đề thi sẽ được xuất ra file PDF.');
+        }
+
+        // Upload Results
+        function handleResultsUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const resultDiv = document.getElementById('uploadResultsMessage');
+                resultDiv.innerHTML = `
+                    <div class="analysis-result" style="animation: fadeInUp 0.5s ease; margin-top: 1.5rem;">
+                        <h3>⏳ Đang phân tích kết quả...</h3>
+                        <p><strong>File:</strong> ${file.name}</p>
+                        <div class="progress-bar" style="margin-top: 1rem;">
+                            <div class="progress-fill" style="width: 0%;" id="resultsProgress"></div>
+                        </div>
+                    </div>
+                `;
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 12;
+                    const progressBar = document.getElementById('resultsProgress');
+                    if (progressBar) {
+                        progressBar.style.width = progress + '%';
+                    }
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            resultDiv.innerHTML = `
+                                <div class="analysis-result">
+                                    <h3>✅ Phân tích hoàn tất!</h3>
+                                    
+                                    <h4 style="margin-top: 1.5rem; color: #667eea;">Kết quả tổng quan:</h4>
+                                    <p>📊 Điểm trung bình: 7.5/10</p>
+                                    <p>✅ Số câu trả lời đúng trung bình: 11/15</p>
+                                    <p>⏱️ Thời gian làm bài trung bình: 38 phút</p>
+
+                                    <h4 style="margin-top: 1.5rem; color: #667eea;">Phân tích theo câu hỏi:</h4>
+                                    <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                                        <p><strong>Câu 1-5 (Dễ):</strong> Tỷ lệ đúng 90% - Học sinh nắm vững kiến thức cơ bản ✅</p>
+                                        <p><strong>Câu 6-12 (TB):</strong> Tỷ lệ đúng 70% - Cần củng cố thêm ⚠️</p>
+                                        <p><strong>Câu 13-15 (Khó):</strong> Tỷ lệ đúng 45% - Cần hướng dẫn chi tiết 🔴</p>
+                                    </div>
+
+                                    <div style="background: #fff3cd; padding: 1rem; border-radius: 8px; margin-top: 1.5rem; border-left: 4px solid #ffc107;">
+                                        <h4 style="color: #856404;">💡 Hướng dẫn từ AI:</h4>
+                                        <p><strong>Cho Nguyễn Văn A:</strong></p>
+                                        <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                            <li>Câu 8 (Lượng giác): Học sinh sai công thức cơ bản. Nên ôn lại các công thức lượng giác và làm thêm 5-10 bài tập tương tự</li>
+                                            <li>Câu 13 (Đạo hàm): Chưa hiểu rõ quy tắc đạo hàm tích. Giải thích lại với ví dụ cụ thể và hình ảnh minh họa</li>
+                                            <li>Điểm mạnh: Giải phương trình rất tốt, tiếp tục phát huy!</li>
+                                        </ul>
+
+                                        <p style="margin-top: 1rem;"><strong>Lộ trình học tiếp theo:</strong></p>
+                                        <ol style="margin-left: 1.5rem;">
+                                            <li>Tuần 1: Ôn tập lượng giác cơ bản với 20 bài tập</li>
+                                            <li>Tuần 2: Học sâu về đạo hàm với bài giảng video</li>
+                                            <li>Tuần 3: Kiểm tra lại với đề thi tương tự</li>
+                                        </ol>
+                                    </div>
+
+                                    <div style="margin-top: 1.5rem; text-align: center;">
+                                        <button class="btn-action" onclick="showSection('analysis')">📊 Xem phân tích chi tiết</button>
+                                    </div>
+                                </div>
+                            `;
+                        }, 500);
+                    }
+                }, 180);
+            }
+        }
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Student Detail Functions
+        const studentData = {
+            student1: {
+                name: 'Nguyễn Văn A',
+                score: 8.5,
+                progress: 75,
+                strengths: ['Giải phương trình bậc hai tốt (90%)', 'Hình học không gian vững (85%)', 'Tư duy logic tốt'],
+                weaknesses: ['Bài toán lượng giác (60%)', 'Đạo hàm phức tạp (65%)'],
+                recommendations: [
+                    'Tăng cường luyện tập lượng giác cơ bản với các bài tập từ dễ đến khó',
+                    'Giải thích lại khái niệm đạo hàm với ví dụ thực tế',
+                    'Sử dụng phương pháp trực quan hóa để học sinh dễ hình dung',
+                    'Tạo bài kiểm tra rèn luyện với độ khó vừa phải (70-75%)'
+                ]
+            },
+            student2: {
+                name: 'Trần Thị B',
+                score: 7.0,
+                progress: 60,
+                strengths: ['Cẩn thận trong tính toán (85%)', 'Hiểu khái niệm cơ bản tốt (80%)'],
+                weaknesses: ['Bài toán ứng dụng (55%)', 'Tư duy phản biện (60%)', 'Tốc độ làm bài chậm'],
+                recommendations: [
+                    'Luyện thêm bài toán thực tế để nâng cao khả năng ứng dụng',
+                    'Rèn luyện tốc độ làm bài với giới hạn thời gian',
+                    'Khuyến khích đặt câu hỏi "tại sao" để phát triển tư duy',
+                    'Tạo bài kiểm tra với độ khó 60-65%'
+                ]
+            },
+            student3: {
+                name: 'Lê Văn C',
+                score: 9.0,
+                progress: 85,
+                strengths: ['Giải toán nhanh và chính xác (95%)', 'Tư duy sáng tạo (90%)', 'Nắm vững mọi chủ đề'],
+                weaknesses: ['Đôi khi thiếu kiểm tra lại đáp án', 'Cần thách thức cao hơn'],
+                recommendations: [
+                    'Đưa ra các bài toán nâng cao và Olympic để phát triển',
+                    'Khuyến khích tham gia các cuộc thi toán học',
+                    'Giao nhiệm vụ hỗ trợ các bạn yếu hơn (peer tutoring)',
+                    'Tạo bài kiểm tra với 70% độ khó cao'
+                ]
+            },
+            student4: {
+                name: 'Phạm Thị D',
+                score: 6.5,
+                progress: 50,
+                strengths: ['Chăm chỉ và nỗ lực (80%)', 'Có tinh thần học hỏi tốt'],
+                weaknesses: ['Nền tảng kiến thức còn yếu (50%)', 'Tự tin chưa cao', 'Nhiều sai sót cơ bản'],
+                recommendations: [
+                    'Ôn lại kiến thức cơ bản từ đầu một cách chi tiết',
+                    'Tạo lộ trình học từ dễ đến khó, tăng dần độ phức tạp',
+                    'Động viên và khen ngợi để tăng tự tin',
+                    'Tạo bài kiểm tra dễ hơn (50-55% độ khó) để xây dựng nền tảng'
+                ]
+            }
+        };
+
+        function showStudentDetail(studentId) {
+            const student = studentData[studentId];
+            const detailView = document.getElementById('studentDetailView');
+            const contentDiv = document.getElementById('studentDetailContent');
+
+            contentDiv.innerHTML = `
+                <h3 style="color: #667eea; margin-bottom: 1rem;">${student.name}</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.5rem;">
+                    <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: bold;">${student.score}/10</div>
+                        <div>Điểm trung bình</div>
+                    </div>
+                    <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 1.5rem; border-radius: 10px; text-align: center;">
+                        <div style="font-size: 2.5rem; font-weight: bold;">${student.progress}%</div>
+                        <div>Tiến độ học tập</div>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 1.5rem; color: #27ae60;">✅ Điểm mạnh:</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    ${student.strengths.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+
+                <h4 style="margin-top: 1.5rem; color: #e74c3c;">⚠️ Điểm cần cải thiện:</h4>
+                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                    ${student.weaknesses.map(w => `<li>${w}</li>`).join('')}
+                </ul>
+
+                <h4 style="margin-top: 1.5rem; color: #667eea;">💡 Đề xuất từ AI:</h4>
+                <div style="background: #f8f9fa; padding: 1rem; border-radius: 8px; margin-top: 0.5rem;">
+                    ${student.recommendations.map((r, i) => `<p style="margin-bottom: 0.5rem;"><strong>${i + 1}.</strong> ${r}</p>`).join('')}
+                </div>
+
+                <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                    <button class="btn-action" onclick="generateTestForStudent('${studentId}')">📝 Tạo bài kiểm tra cho học sinh này</button>
+                    <button class="btn-action" style="background: #27ae60;" onclick="exportStudentReport('${studentId}')">📄 Xuất báo cáo</button>
+                </div>
+            `;
+
+            detailView.style.display = 'block';
+            detailView.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeStudentDetail() {
+            document.getElementById('studentDetailView').style.display = 'none';
+        }
+
+        function generateTestForStudent(studentId) {
+            const student = studentData[studentId];
+            alert(`Đang tạo bài kiểm tra cá nhân hóa cho ${student.name}...`);
+            showSection('create-test');
+            
+            // Auto select student
+            const select = document.getElementById('studentSelect');
+            select.value = studentId;
+        }
+
+        function exportStudentReport(studentId) {
+            const student = studentData[studentId];
+            alert(`Đang xuất báo cáo chi tiết cho ${student.name}...\nBáo cáo sẽ được lưu dưới dạng PDF.`);
+        }
+
+        // Curriculum Management Functions
+        function handleCurriculumUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const resultDiv = document.getElementById('curriculumUploadResult');
+                resultDiv.innerHTML = `
+                    <div class="analysis-result" style="margin-top: 1.5rem; animation: fadeInUp 0.5s ease;">
+                        <h3>⏳ Đang upload giáo trình...</h3>
+                        <p><strong>File:</strong> ${file.name}</p>
+                        <p><strong>Kích thước:</strong> ${(file.size / 1024 / 1024).toFixed(2)} MB</p>
+                        <div class="progress-bar" style="margin-top: 1rem;">
+                            <div class="progress-fill" style="width: 0%;" id="curriculumProgress"></div>
+                        </div>
+                    </div>
+                `;
+
+                let progress = 0;
+                const interval = setInterval(() => {
+                    progress += 10;
+                    const progressBar = document.getElementById('curriculumProgress');
+                    if (progressBar) {
+                        progressBar.style.width = progress + '%';
+                    }
+                    
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            resultDiv.innerHTML = `
+                                <div class="analysis-result" style="background: #e8f5e9; border-left: 4px solid #4caf50;">
+                                    <h3>✅ Upload thành công!</h3>
+                                    <p><strong>Tên file:</strong> ${file.name}</p>
+                                    <p><strong>Trạng thái:</strong> Đã lưu vào thư viện giáo trình</p>
+                                    <p style="margin-top: 1rem;">Giáo trình đã được thêm vào danh sách và có thể sử dụng ngay!</p>
+                                </div>
+                            `;
+
+                            // Add to curriculum list
+                            const curriculumList = document.getElementById('curriculumList');
+                            const newItem = document.createElement('div');
+                            newItem.style.cssText = 'background: white; border: 1px solid #e0e0e0; border-radius: 10px; padding: 1.5rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; animation: fadeInUp 0.5s ease;';
+                            newItem.innerHTML = `
+                                <div style="display: flex; align-items: center; gap: 1rem;">
+                                    <div style="font-size: 2rem;">📄</div>
+                                    <div>
+                                        <h4>${file.name}</h4>
+                                        <p style="color: #7f8c8d; font-size: 0.9rem;">Toán học lớp 10 • ${(file.size / 1024 / 1024).toFixed(2)} MB • Uploaded: ${new Date().toLocaleDateString('vi-VN')}</p>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button onclick="viewCurriculum('new')" style="padding: 0.5rem 1rem; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer;">👁️ Xem</button>
+                                    <button onclick="deleteCurriculum('new')" style="padding: 0.5rem 1rem; background: #e74c3c; color: white; border: none; border-radius: 5px; cursor: pointer;">🗑️</button>
+                                </div>
+                            `;
+                            curriculumList.insertBefore(newItem, curriculumList.firstChild);
+
+                            setTimeout(() => {
+                                resultDiv.innerHTML = '';
+                            }, 3000);
+                        }, 500);
+                    }
+                }, 200);
+            }
+        }
+
+        function viewCurriculum(id) {
+            alert('Đang mở giáo trình...\n\nTính năng xem giáo trình trực tiếp trên web đang được phát triển.');
+        }
+
+        function deleteCurriculum(id) {
+            if (confirm('Bạn có chắc chắn muốn xóa giáo trình này?')) {
+                alert('Đã xóa giáo trình thành công!');
+                // Logic to remove the curriculum item from the list would go here
+            }
+        }
+    </script>
+</body>
+</html>

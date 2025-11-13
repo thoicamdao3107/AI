@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Popup</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Button to open the chatbot -->
+  <div id="open-chatbot-btn" class="chatbot-btn" onclick="toggleChatbot()">💬 Chat</div>
+
+  <!-- Chatbot popup -->
+  <div id="chatbot-popup" class="chatbot-popup">
+    <div id="chatbot-header" class="chatbot-header">
+      <span>Chat with us!</span>
+      <button class="close-btn" onclick="toggleChatbot()">❌</button>
+    </div>
+    <div id="chatbot-body" class="chatbot-body">
+      <div id="messages" class="messages"></div>
+      <input type="text" id="user-input" class="user-input" placeholder="Ask a question...">
+      <button class="send-btn" onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
